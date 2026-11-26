@@ -1,0 +1,1 @@
+This folder is a portable ClipKit. app\ holds the code, python\ the Python it runs on, bin\ ffmpeg and deno, data\ everything it keeps.
