@@ -1,0 +1,55 @@
+name: Release
+
+# Builds the portable Windows zip with portable/build.sh and publishes it as a GitHub release.
+# Run it from the Actions tab: Release > Run workflow, and type the version (for example v1.0.0).
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release tag, for example v1.0.0"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish ClipKit-windows.zip
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Build the portable zip
+        run: bash portable/build.sh "$RUNNER_TEMP/dist"
+
+      - name: Write release notes
+        run: |
+          SHA=$(sha256sum "$RUNNER_TEMP/dist/ClipKit-windows.zip" | cut -d' ' -f1)
+          echo "$SHA  ClipKit-windows.zip" > "$RUNNER_TEMP/dist/ClipKit-windows.zip.sha256"
+          cat > "$RUNNER_TEMP/notes.md" <<NOTES
+          ClipKit for Windows, portable: nothing to install.
+
+          1. Download \`ClipKit-windows.zip\` below (about 700 MB: Python, ffmpeg and the speech model are inside).
+          2. Right-click it, **Extract All**, to a short path such as \`C:\ClipKit\`.
+          3. Double-click **Start ClipKit.bat**. It opens in your browser.
+          4. On the **AI** page, add an AI key (a free Gemini key works).
+
+          SHA-256 of the zip: \`$SHA\`
+
+          Based on PeakCut (MIT).
+          NOTES
+          sed -i 's/^          //' "$RUNNER_TEMP/notes.md"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          gh release create "$VERSION" \
+            "$RUNNER_TEMP/dist/ClipKit-windows.zip" \
+            "$RUNNER_TEMP/dist/ClipKit-windows.zip.sha256" \
+            --target "$GITHUB_SHA" \
+            --title "ClipKit ${VERSION#v}" \
+            --notes-file "$RUNNER_TEMP/notes.md"
