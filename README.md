@@ -1,10 +1,24 @@
-# ClipKit
+<p align="center"><img src="web/brand/logo.svg" alt="ClipKit" width="96"></p>
 
-Turn long videos into captioned short clips on your own computer. ClipKit is portable: unzip it, double-click,
-and it opens in your browser. There is nothing to install and no Docker.
+<h1 align="center">ClipKit</h1>
+
+<p align="center"><b>Turn long videos and live streams into captioned short clips, on your own computer.</b></p>
+
+<p align="center">
+<img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+">
+<img src="https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white" alt="FastAPI">
+<img src="https://img.shields.io/badge/FFmpeg-007808?logo=ffmpeg&logoColor=white" alt="FFmpeg">
+<img src="https://img.shields.io/badge/Speech%20to%20text-on%20device-orange" alt="On-device speech to text">
+<img src="https://img.shields.io/badge/Windows-portable%2C%20no%20install-0078D6?logo=windows&logoColor=white" alt="Windows portable">
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="MIT licence"></a>
+</p>
+
+ClipKit is portable: unzip it, double-click, and it opens in your browser. There is nothing to install and no Docker.
 
 Paste a YouTube, Twitch or Kick link (or upload a file). ClipKit transcribes it on your machine, has the AI you choose
 pick the best moments, and renders each one with word-by-word captions, a hook title and your logo.
+
+![ClipKit home: paste a link, pick a style and size, make clips](docs/screenshots/home.png)
 
 ## What it does
 
@@ -17,6 +31,8 @@ pick the best moments, and renders each one with word-by-word captions, a hook t
 - **Your own AI:** Gemini, OpenAI, Claude, Grok, Groq, OpenRouter, DeepSeek, Mistral, or a local model through Ollama
   or LM Studio. Speech to text runs on your own computer.
 - Also: live stream clipping, posting to YouTube, Instagram and TikTok, per-streamer workspaces, Arabic, Urdu and Hindi.
+
+![Ten ready-made caption styles, plus your own](docs/screenshots/styles.png)
 
 ## Get started on Windows (portable)
 
@@ -82,3 +98,8 @@ logo are not used (see [TRADEMARKS.md](TRADEMARKS.md)).
 Speech recognition: NVIDIA Parakeet and FastConformer models (CC-BY-4.0) through sherpa-onnx. Caption fonts in
 `studio/fonts/` are under the SIL Open Font License or Apache 2.0, with their licence texts in the same folder.
 The portable build includes FFmpeg (GPL) and Python (PSF licence), each with its licence file.
+
+## Author
+
+Built and maintained by **Pasha** ([@pashaborj1993-byte](https://github.com/pashaborj1993-byte)). I build AI video tools,
+automation and full-stack apps. Open to freelance work: reach out through my GitHub profile.
